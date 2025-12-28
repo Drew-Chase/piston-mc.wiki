@@ -8,35 +8,35 @@ The main structure representing detailed metadata for a specific Minecraft versi
 
 ```rust
 pub struct VersionManifest {
-    pub id: String,
-    pub main_class: String,
-    pub minimal_launcher_version: u8,
-    pub release_time: chrono::DateTime<chrono::Utc>,
-    pub time: chrono::DateTime<chrono::Utc>,
-    pub release_type: ReleaseType,
-    pub arguments: Arguments,
-    pub asset_index: AssetIndex,
-    pub assets: String,
-    pub compliance_level: Option<u8>,
-    pub downloads: Downloads,
-    pub java_version: Option<JavaVersion>,
+	pub id: String,
+	pub main_class: String,
+	pub minimal_launcher_version: u8,
+	pub release_time: chrono::DateTime<chrono::Utc>,
+	pub time: chrono::DateTime<chrono::Utc>,
+	pub release_type: ReleaseType,
+	pub arguments: Arguments,
+	pub asset_index: AssetIndex,
+	pub assets: String,
+	pub compliance_level: Option<u8>,
+	pub downloads: Downloads,
+	pub java_version: Option<JavaVersion>,
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | `String` | Version identifier (e.g., "1.21.4") |
-| `main_class` | `String` | Java main class to launch the game |
-| `minimal_launcher_version` | `u8` | Minimum launcher version required |
-| `release_time` | `DateTime<Utc>` | When this version was released |
-| `time` | `DateTime<Utc>` | When this manifest was last updated |
-| `release_type` | `ReleaseType` | Type of release (Release, Snapshot, etc.) |
-| `arguments` | `Arguments` | Game and JVM launch arguments |
-| `asset_index` | `AssetIndex` | Asset index metadata |
-| `assets` | `String` | Asset version identifier |
-| `compliance_level` | `Option<u8>` | Compliance level indicator |
-| `downloads` | `Downloads` | Client and server download information |
-| `java_version` | `Option<JavaVersion>` | Required Java version |
+| Field                      | Type                  | Description                               |
+|----------------------------|-----------------------|-------------------------------------------|
+| `id`                       | `String`              | Version identifier (e.g., "1.21.4")       |
+| `main_class`               | `String`              | Java main class to launch the game        |
+| `minimal_launcher_version` | `u8`                  | Minimum launcher version required         |
+| `release_time`             | `DateTime<Utc>`       | When this version was released            |
+| `time`                     | `DateTime<Utc>`       | When this manifest was last updated       |
+| `release_type`             | `ReleaseType`         | Type of release (Release, Snapshot, etc.) |
+| `arguments`                | `Arguments`           | Game and JVM launch arguments             |
+| `asset_index`              | `AssetIndex`          | Asset index metadata                      |
+| `assets`                   | `String`              | Asset version identifier                  |
+| `compliance_level`         | `Option<u8>`          | Compliance level indicator                |
+| `downloads`                | `Downloads`           | Client and server download information    |
+| `java_version`             | `Option<JavaVersion>` | Required Java version                     |
 
 ### Arguments
 
@@ -44,8 +44,8 @@ Launch arguments that can be either pre-1.13 (simple string) or post-1.13 (struc
 
 ```rust
 pub enum Arguments {
-    Post113(Post113),
-    Pre113(String),
+	Post113(Post113),
+	Pre113(String),
 }
 ```
 
@@ -55,8 +55,8 @@ Structured launch arguments for Minecraft 1.13+.
 
 ```rust
 pub struct Post113 {
-    pub game: Vec<GameArgument>,
-    pub jvm: Vec<GameArgument>,
+	pub game: Vec<GameArgument>,
+	pub jvm: Vec<GameArgument>,
 }
 ```
 
@@ -66,8 +66,8 @@ Individual launch argument, either plain or conditional.
 
 ```rust
 pub enum GameArgument {
-    Plain(String),
-    Conditional(ConditionalArgument),
+	Plain(String),
+	Conditional(ConditionalArgument),
 }
 ```
 
@@ -77,8 +77,8 @@ An argument that only applies when certain rules are met.
 
 ```rust
 pub struct ConditionalArgument {
-    pub rules: Vec<Rule>,
-    pub value: ArgumentValue,
+	pub rules: Vec<Rule>,
+	pub value: ArgumentValue,
 }
 ```
 
@@ -88,9 +88,9 @@ A rule for conditional arguments based on features or OS.
 
 ```rust
 pub struct Rule {
-    pub action: String,
-    pub features: Option<HashMap<String, bool>>,
-    pub os: Option<OsRule>,
+	pub action: String,
+	pub features: Option<HashMap<String, bool>>,
+	pub os: Option<OsRule>,
 }
 ```
 
@@ -100,8 +100,8 @@ Operating system specific rule.
 
 ```rust
 pub struct OsRule {
-    pub name: Option<String>,
-    pub arch: Option<String>,
+	pub name: Option<String>,
+	pub arch: Option<String>,
 }
 ```
 
@@ -111,21 +111,21 @@ Metadata about the asset index for this version.
 
 ```rust
 pub struct AssetIndex {
-    pub id: String,
-    pub sha1: String,
-    pub size: u64,
-    pub total_size: u64,
-    pub url: String,
+	pub id: String,
+	pub sha1: String,
+	pub size: u64,
+	pub total_size: u64,
+	pub url: String,
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | `String` | Asset index identifier |
-| `sha1` | `String` | SHA1 hash of the asset index file |
-| `size` | `u64` | Size of the asset index file |
-| `total_size` | `u64` | Total size of all assets |
-| `url` | `String` | URL to download the asset index |
+| Field        | Type     | Description                       |
+|--------------|----------|-----------------------------------|
+| `id`         | `String` | Asset index identifier            |
+| `sha1`       | `String` | SHA1 hash of the asset index file |
+| `size`       | `u64`    | Size of the asset index file      |
+| `total_size` | `u64`    | Total size of all assets          |
+| `url`        | `String` | URL to download the asset index   |
 
 ### Downloads
 
@@ -133,8 +133,8 @@ Contains download information for client and server.
 
 ```rust
 pub struct Downloads {
-    pub client: Download,
-    pub server: Option<Download>,
+	pub client: Download,
+	pub server: Option<Download>,
 }
 ```
 
@@ -144,19 +144,19 @@ Information about a downloadable file.
 
 ```rust
 pub struct Download {
-    pub id: Option<String>,
-    pub sha1: String,
-    pub size: u64,
-    pub url: String,
+	pub id: Option<String>,
+	pub sha1: String,
+	pub size: u64,
+	pub url: String,
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | `Option<String>` | Optional identifier or path |
-| `sha1` | `String` | SHA1 hash for validation |
-| `size` | `u64` | File size in bytes |
-| `url` | `String` | Download URL |
+| Field  | Type             | Description                 |
+|--------|------------------|-----------------------------|
+| `id`   | `Option<String>` | Optional identifier or path |
+| `sha1` | `String`         | SHA1 hash for validation    |
+| `size` | `u64`            | File size in bytes          |
+| `url`  | `String`         | Download URL                |
 
 ### JavaVersion
 
@@ -164,15 +164,15 @@ Required Java version information.
 
 ```rust
 pub struct JavaVersion {
-    pub component: String,
-    pub major_version: u8,
+	pub component: String,
+	pub major_version: u8,
 }
 ```
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `component` | `String` | Java component name (e.g., "java-runtime-gamma") |
-| `major_version` | `u8` | Major Java version required (e.g., 17, 21) |
+| Field           | Type     | Description                                      |
+|-----------------|----------|--------------------------------------------------|
+| `component`     | `String` | Java component name (e.g., "java-runtime-gamma") |
+| `major_version` | `u8`     | Major Java version required (e.g., 17, 21)       |
 
 ## Methods
 
@@ -185,6 +185,7 @@ pub async fn from_url(url: impl AsRef<str>) -> Result<Self>
 ```
 
 **Parameters:**
+
 - `url` - URL to fetch the version manifest from
 
 **Returns:** `Result<VersionManifest>` - The parsed version manifest
@@ -195,14 +196,15 @@ Downloads the Minecraft client JAR file.
 
 ```rust
 pub async fn download_client(
-    &self,
-    path: impl AsRef<Path>,
-    validate: bool,
-    sender: Option<tokio::sync::mpsc::Sender<DownloadProgress>>,
+	&self,
+	path: impl AsRef<Path>,
+	validate: bool,
+	sender: Option<tokio::sync::mpsc::Sender<DownloadProgress>>,
 ) -> Result<()>
 ```
 
 **Parameters:**
+
 - `path` - Destination path for the downloaded file
 - `validate` - Whether to validate the file's SHA1 hash after download
 - `sender` - Optional channel for receiving download progress updates
@@ -215,14 +217,15 @@ Downloads the Minecraft server JAR file.
 
 ```rust
 pub async fn download_server(
-    &self,
-    path: impl AsRef<Path>,
-    validate: bool,
-    sender: Option<tokio::sync::mpsc::Sender<DownloadProgress>>,
+	&self,
+	path: impl AsRef<Path>,
+	validate: bool,
+	sender: Option<tokio::sync::mpsc::Sender<DownloadProgress>>,
 ) -> Result<()>
 ```
 
 **Parameters:**
+
 - `path` - Destination path for the downloaded file
 - `validate` - Whether to validate the file's SHA1 hash after download
 - `sender` - Optional channel for receiving download progress updates
@@ -249,23 +252,23 @@ use std::path::Path;
 
 #[tokio::main]
 async fn main() {
-    // Fetch the Minecraft version manifest from Mojang's Piston API
-    let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
 
-    // Attempt to retrieve the specific version manifest for Minecraft 1.12.2
-    let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
+	// Attempt to retrieve the specific version manifest for Minecraft 1.12.2
+	let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
 
-    // Proceed only if the version was found successfully
-    if let Ok(Some(version)) = version {
-        // Define the output path for the downloaded client JAR file
-        let output = Path::new("target/examples/client-1.12.2.jar");
+	// Proceed only if the version was found successfully
+	if let Ok(Some(version)) = version {
+		// Define the output path for the downloaded client JAR file
+		let output = Path::new("target/examples/client-1.12.2.jar");
 
-        // If the downloader should attempt to validate the file using the file hash
-        let validate = true;
+		// If the downloader should attempt to validate the file using the file hash
+		let validate = true;
 
-        // Download the client with SHA1 validation enabled and no progress reporting
-        version.download_client(output, validate, None).await.unwrap();
-    }
+		// Download the client with SHA1 validation enabled and no progress reporting
+		version.download_client(output, validate, None).await.unwrap();
+	}
 }
 ```
 
@@ -277,42 +280,42 @@ use std::path::Path;
 
 #[tokio::main]
 async fn main() {
-    // Fetch the Minecraft version manifest from Mojang's Piston API
-    let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
 
-    // Attempt to retrieve the specific version manifest for Minecraft 1.12.2
-    let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
+	// Attempt to retrieve the specific version manifest for Minecraft 1.12.2
+	let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
 
-    // Proceed only if the version was found successfully
-    if let Ok(Some(version)) = version {
-        // Define the output path for the downloaded client JAR file
-        let output = Path::new("target/examples/client-1.12.2.jar");
-        // If the downloader should attempt to validate the file using the file hash
-        let validate = true;
+	// Proceed only if the version was found successfully
+	if let Ok(Some(version)) = version {
+		// Define the output path for the downloaded client JAR file
+		let output = Path::new("target/examples/client-1.12.2.jar");
+		// If the downloader should attempt to validate the file using the file hash
+		let validate = true;
 
-        // Create a channel for receiving download progress updates
-        // Buffer size of 10 allows some backpressure handling
-        let (sender, mut receiver) = tokio::sync::mpsc::channel::<DownloadProgress>(10);
+		// Create a channel for receiving download progress updates
+		// Buffer size of 10 allows some backpressure handling
+		let (sender, mut receiver) = tokio::sync::mpsc::channel::<DownloadProgress>(10);
 
-        // Start the client download task with SHA1 validation enabled
-        let task = version.download_client(output, validate, Some(sender));
+		// Start the client download task with SHA1 validation enabled
+		let task = version.download_client(output, validate, Some(sender));
 
-        // Spawn a separate task to handle progress updates asynchronously
-        tokio::spawn(async move {
-            // Continuously receive and display progress until the channel closes
-            while let Some(progress) = receiver.recv().await {
-                // Calculate download completion percentage
-                let percent = (progress.bytes_downloaded as f32 / progress.bytes_to_download as f32) * 100.0;
-                // Convert download speed from bytes/sec to megabytes/sec
-                let mb_per_sec = progress.bytes_per_second as f32 / 1024.0 / 1024.0;
+		// Spawn a separate task to handle progress updates asynchronously
+		tokio::spawn(async move {
+			// Continuously receive and display progress until the channel closes
+			while let Some(progress) = receiver.recv().await {
+				// Calculate download completion percentage
+				let percent = (progress.bytes_downloaded as f32 / progress.bytes_to_download as f32) * 100.0;
+				// Convert download speed from bytes/sec to megabytes/sec
+				let mb_per_sec = progress.bytes_per_second as f32 / 1024.0 / 1024.0;
 
-                println!("Download progress: {:.2}% ({}/{} bytes) {:.2} MB/s", percent, progress.bytes_downloaded, progress.bytes_to_download, mb_per_sec);
-            }
-        });
+				println!("Download progress: {:.2}% ({}/{} bytes) {:.2} MB/s", percent, progress.bytes_downloaded, progress.bytes_to_download, mb_per_sec);
+			}
+		});
 
-        // Await the download task completion
-        task.await.unwrap();
-    }
+		// Await the download task completion
+		task.await.unwrap();
+	}
 }
 ```
 
@@ -324,23 +327,23 @@ use std::path::Path;
 
 #[tokio::main]
 async fn main() {
-    // Fetch the Minecraft version manifest from Mojang's Piston API
-    let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
 
-    // Attempt to retrieve the specific version manifest for Minecraft 1.12.2
-    let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
+	// Attempt to retrieve the specific version manifest for Minecraft 1.12.2
+	let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
 
-    // Proceed only if the version was found successfully
-    if let Ok(Some(version)) = version {
-        // Define the output path for the downloaded server JAR file
-        let output = Path::new("target/examples/server-1.12.2.jar");
+	// Proceed only if the version was found successfully
+	if let Ok(Some(version)) = version {
+		// Define the output path for the downloaded server JAR file
+		let output = Path::new("target/examples/server-1.12.2.jar");
 
-        // If the downloader should attempt to validate the file using the file hash
-        let validate = true;
+		// If the downloader should attempt to validate the file using the file hash
+		let validate = true;
 
-        // Download the server with SHA1 validation enabled and no progress reporting
-        version.download_server(output, validate, None).await.unwrap();
-    }
+		// Download the server with SHA1 validation enabled and no progress reporting
+		version.download_server(output, validate, None).await.unwrap();
+	}
 }
 ```
 
@@ -352,41 +355,41 @@ use std::path::Path;
 
 #[tokio::main]
 async fn main() {
-    // Fetch the Minecraft version manifest from Mojang's Piston API
-    let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch assets.");
 
-    // Attempt to retrieve the specific version manifest for Minecraft 1.12.2
-    let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
+	// Attempt to retrieve the specific version manifest for Minecraft 1.12.2
+	let version: anyhow::Result<Option<VersionManifest>> = manifest.version("1.12.2").await;
 
-    // Proceed only if the version was found successfully
-    if let Ok(Some(version)) = version {
-        // Define the output path for the downloaded server JAR file
-        let output = Path::new("target/examples/server-1.12.2.jar");
-        // If the downloader should attempt to validate the file using the file hash
-        let validate = true;
+	// Proceed only if the version was found successfully
+	if let Ok(Some(version)) = version {
+		// Define the output path for the downloaded server JAR file
+		let output = Path::new("target/examples/server-1.12.2.jar");
+		// If the downloader should attempt to validate the file using the file hash
+		let validate = true;
 
-        // Create a channel for receiving download progress updates
-        // Buffer size of 10 allows some backpressure handling
-        let (sender, mut receiver) = tokio::sync::mpsc::channel::<DownloadProgress>(10);
+		// Create a channel for receiving download progress updates
+		// Buffer size of 10 allows some backpressure handling
+		let (sender, mut receiver) = tokio::sync::mpsc::channel::<DownloadProgress>(10);
 
-        // Start the server download task with SHA1 validation enabled
-        let task = version.download_server(output, validate, Some(sender));
+		// Start the server download task with SHA1 validation enabled
+		let task = version.download_server(output, validate, Some(sender));
 
-        // Spawn a separate task to handle progress updates asynchronously
-        tokio::spawn(async move {
-            // Continuously receive and display progress until the channel closes
-            while let Some(progress) = receiver.recv().await {
-                // Calculate download completion percentage
-                let percent = (progress.bytes_downloaded as f32 / progress.bytes_to_download as f32) * 100.0;
-                // Convert download speed from bytes/sec to megabytes/sec
-                let mb_per_sec = progress.bytes_per_second as f32 / 1024.0 / 1024.0;
+		// Spawn a separate task to handle progress updates asynchronously
+		tokio::spawn(async move {
+			// Continuously receive and display progress until the channel closes
+			while let Some(progress) = receiver.recv().await {
+				// Calculate download completion percentage
+				let percent = (progress.bytes_downloaded as f32 / progress.bytes_to_download as f32) * 100.0;
+				// Convert download speed from bytes/sec to megabytes/sec
+				let mb_per_sec = progress.bytes_per_second as f32 / 1024.0 / 1024.0;
 
-                println!("Download progress: {:.2}% ({}/{} bytes) {:.2} MB/s", percent, progress.bytes_downloaded, progress.bytes_to_download, mb_per_sec);
-            }
-        });
+				println!("Download progress: {:.2}% ({}/{} bytes) {:.2} MB/s", percent, progress.bytes_downloaded, progress.bytes_to_download, mb_per_sec);
+			}
+		});
 
-        // Await the download task completion
-        task.await.unwrap();
-    }
+		// Await the download task completion
+		task.await.unwrap();
+	}
 }
 ```

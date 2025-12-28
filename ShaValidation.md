@@ -8,12 +8,12 @@ Error type for SHA validation failures.
 
 ```rust
 pub enum SHAError {
-    FailedValidation(String),
+	FailedValidation(String),
 }
 ```
 
-| Variant | Description |
-|---------|-------------|
+| Variant                    | Description                                         |
+|----------------------------|-----------------------------------------------------|
 | `FailedValidation(String)` | File failed SHA1 validation, contains error message |
 
 ## Functions
@@ -27,12 +27,14 @@ pub fn validate_file(path: impl AsRef<Path>, hash: impl AsRef<str>) -> bool
 ```
 
 **Parameters:**
+
 - `path` - Path to the file to validate
 - `hash` - Expected SHA1 hash (case-insensitive)
 
 **Returns:** `bool` - `true` if the file's hash matches, `false` otherwise
 
 **Notes:**
+
 - Returns `false` if the file cannot be opened or read
 - Hash comparison is case-insensitive
 - Uses buffered reading for efficient processing of large files

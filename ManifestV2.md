@@ -1,5 +1,3 @@
-# ManifestV2
-
 The `ManifestV2` module provides access to Mojang's Piston Meta API, allowing you to fetch and query the Minecraft version manifest.
 
 ## Structures

@@ -13,3 +13,6 @@
 
 ## Java Downloading
 - [Java](Java)
+
+## Patch Notes
+- [PatchNotes](PatchNotes)

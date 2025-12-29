@@ -8,6 +8,8 @@ A Rust library for interacting with Mojang's Piston Meta API to fetch Minecraft 
 - **Client & Server Downloads** - Download Minecraft client and server JARs with progress tracking
 - **Asset Management** - Download and validate game assets (textures, sounds, etc.)
 - **Java Runtime Management** - Fetch and install Java runtimes for any platform
+- **Patch Notes** - Fetch patch notes for Java Edition, Bedrock Edition, Dungeons, and Launcher
+- **News** - Fetch Minecraft news from Mojang's launcher content API
 - **SHA1 Validation** - Verify file integrity after downloads
 - **Parallel Downloads** - Configurable concurrent downloads for faster asset retrieval
 - **Progress Reporting** - Real-time download progress via async channels
@@ -51,6 +53,7 @@ async fn main() {
 | [VersionManifest](VersionManifest) | Detailed version info with client/server downloads |
 | [Assets](Assets)                   | Download and validate game assets                  |
 | [Java](Java)                       | Fetch and install Java runtimes from Mojang        |
+| [PatchNotes](PatchNotes)           | Fetch patch notes for all Minecraft editions       |
 | [DownloadUtil](DownloadUtil)       | File download utilities with progress tracking     |
 | [ShaValidation](ShaValidation)     | SHA1 file hash validation                          |
 
@@ -69,6 +72,10 @@ The library includes several examples demonstrating common use cases:
 | `download_assets`                         | Download game assets with progress       |
 | `get_java_installation_files`             | List files in a Java runtime             |
 | `install_java`                            | Install Java runtime with progress       |
+| `get_java_patch_notes`                    | Fetch Java Edition patch notes           |
+| `get_bedrock_patch_notes`                 | Fetch Bedrock Edition patch notes        |
+| `get_dungeons_patch_notes`                | Fetch Minecraft Dungeons patch notes     |
+| `get_launcher_patch_notes`                | Fetch Minecraft Launcher patch notes     |
 
 Run examples with:
 
@@ -81,11 +88,16 @@ cargo run --example download_minecraft_client
 
 This library fetches data from Mojang's official APIs:
 
-| API              | URL                                                                                                  |
-|------------------|------------------------------------------------------------------------------------------------------|
-| Version Manifest | `https://piston-meta.mojang.com/mc/game/version_manifest_v2.json`                                    |
-| Java Runtimes    | `https://piston-meta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json` |
-| Asset CDN        | `https://resources.download.minecraft.net/`                                                          |
+| API                    | URL                                                                                                         |
+|------------------------|-------------------------------------------------------------------------------------------------------------|
+| Version Manifest       | `https://piston-meta.mojang.com/mc/game/version_manifest_v2.json`                                           |
+| Java Runtimes          | `https://piston-meta.mojang.com/v1/products/java-runtime/2ec0cc96c44e5a76b9c8b7c39df7210883d12871/all.json` |
+| Asset CDN              | `https://resources.download.minecraft.net/`                                                                 |
+| Java Patch Notes       | `https://launchercontent.mojang.com/javaPatchNotes.json`                                                    |
+| Bedrock Patch Notes    | `https://launchercontent.mojang.com/bedrockPatchNotes.json`                                                 |
+| Dungeons Patch Notes   | `https://launchercontent.mojang.com/dungeonsPatchNotes.json`                                                |
+| Launcher Patch Notes   | `https://launchercontent.mojang.com/launcherPatchNotes_v2.json`                                             |
+| News                   | `https://launchercontent.mojang.com/news.json`                                                              |
 
 ## Requirements
 

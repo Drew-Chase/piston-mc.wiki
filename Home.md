@@ -23,7 +23,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 ## Quick Start
 
-```rust
+```rust,ignore
 use piston_mc::manifest_v2::ManifestV2;
 
 #[tokio::main]

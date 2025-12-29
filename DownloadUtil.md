@@ -6,7 +6,7 @@ The `DownloadUtil` module provides utilities for downloading files with progress
 
 Progress information for a single file download.
 
-```rust
+```rust,ignore
 pub struct DownloadProgress {
 	pub bytes_to_download: usize,
 	pub bytes_downloaded: usize,
@@ -24,7 +24,7 @@ pub struct DownloadProgress {
 
 Progress information for multiple concurrent file downloads.
 
-```rust
+```rust,ignore
 pub struct MultiDownloadProgress {
 	pub bytes_to_download: usize,
 	pub bytes_downloaded: usize,
@@ -50,7 +50,7 @@ pub struct MultiDownloadProgress {
 
 Arguments for downloading a single file in a batch operation.
 
-```rust
+```rust,ignore
 pub struct FileDownloadArguments {
 	pub url: String,
 	pub sha1: Option<String>,
@@ -72,7 +72,7 @@ pub struct FileDownloadArguments {
 
 Downloads a single file from a URL to a local path.
 
-```rust
+```rust,ignore
 pub async fn download_file(
 	url: impl AsRef<str>,
 	path: impl AsRef<Path>,
@@ -92,7 +92,7 @@ pub async fn download_file(
 
 Downloads a file and validates its SHA1 hash.
 
-```rust
+```rust,ignore
 pub async fn download_and_validate_file(
 	url: impl AsRef<str>,
 	path: impl AsRef<Path>,
@@ -114,7 +114,7 @@ pub async fn download_and_validate_file(
 
 Downloads multiple files concurrently with progress tracking.
 
-```rust
+```rust,ignore
 pub async fn download_multiple_files(
 	items: Vec<FileDownloadArguments>,
 	parallel: u16,
@@ -134,7 +134,7 @@ pub async fn download_multiple_files(
 
 ### Download Single File Without Progress
 
-```rust
+```rust,no_run
 use piston_mc::download_util::download_file;
 
 #[tokio::main]
@@ -148,7 +148,7 @@ async fn main() {
 
 ### Download Single File With Progress
 
-```rust
+```rust,no_run
 use piston_mc::download_util::{download_file, DownloadProgress};
 
 #[tokio::main]
@@ -177,7 +177,7 @@ async fn main() {
 
 ### Download With SHA1 Validation
 
-```rust
+```rust,no_run
 use piston_mc::download_util::download_and_validate_file;
 
 #[tokio::main]
@@ -194,7 +194,7 @@ async fn main() {
 
 ### Download Multiple Files
 
-```rust
+```rust,no_run
 use piston_mc::download_util::{download_multiple_files, FileDownloadArguments, MultiDownloadProgress};
 
 #[tokio::main]
@@ -242,7 +242,7 @@ async fn main() {
 
 The download functions use Tokio's `mpsc` channels for progress reporting. This allows non-blocking progress updates while downloads continue:
 
-```rust
+```rust,ignore
 // Create a buffered channel
 let (sender, mut receiver) = tokio::sync::mpsc::channel::<DownloadProgress>(buffer_size);
 

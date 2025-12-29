@@ -6,7 +6,7 @@ The `Assets` module provides functionality for downloading and validating Minecr
 
 The main structure representing a collection of Minecraft assets.
 
-```rust
+```rust,ignore
 pub struct Assets {
 	pub url: String,
 	pub asset_id: String,
@@ -26,7 +26,7 @@ pub struct Assets {
 
 Represents a single asset file.
 
-```rust
+```rust,ignore
 pub struct AssetItem {
 	pub hash: String,
 	pub size: u64,
@@ -42,7 +42,7 @@ pub struct AssetItem {
 
 Result of validating all assets in a collection.
 
-```rust
+```rust,ignore
 pub struct AssetValidationResult {
 	pub asset_id: String,
 	pub succeeded: Vec<String>,
@@ -60,7 +60,7 @@ pub struct AssetValidationResult {
 
 Details about a failed asset validation.
 
-```rust
+```rust,ignore
 pub struct AssetValidationFailureResult {
 	pub hash: String,
 	pub reason: AssetValidationFailureReason,
@@ -71,7 +71,7 @@ pub struct AssetValidationFailureResult {
 
 Reason why an asset failed validation.
 
-```rust
+```rust,ignore
 pub enum AssetValidationFailureReason {
 	FileNotFound,
 	HashNotMatching,
@@ -82,7 +82,7 @@ pub enum AssetValidationFailureReason {
 
 Error types for asset operations.
 
-```rust
+```rust,ignore
 pub enum AssetError {
 	AssetNotFound { name: String, path: PathBuf },
 	AssetFailedToValidate { name: String, path: PathBuf },
@@ -95,7 +95,7 @@ pub enum AssetError {
 
 Fetches an asset index from a URL.
 
-```rust
+```rust,ignore
 pub async fn from_url(url: impl AsRef<str>) -> Result<Self>
 ```
 
@@ -109,7 +109,7 @@ pub async fn from_url(url: impl AsRef<str>) -> Result<Self>
 
 Loads an asset index from a local file.
 
-```rust
+```rust,ignore
 pub async fn from_path(path: impl AsRef<Path>) -> Result<Self>
 ```
 
@@ -123,7 +123,7 @@ pub async fn from_path(path: impl AsRef<Path>) -> Result<Self>
 
 Downloads all assets to a specified directory with parallel downloads.
 
-```rust
+```rust,ignore
 pub async fn download(
 	&mut self,
 	directory: impl AsRef<Path>,
@@ -144,7 +144,7 @@ pub async fn download(
 
 Validates all downloaded assets by checking their SHA1 hashes.
 
-```rust
+```rust,ignore
 pub async fn validate(&self, parallel: u16) -> Result<AssetValidationResult>
 ```
 
@@ -158,7 +158,7 @@ pub async fn validate(&self, parallel: u16) -> Result<AssetValidationResult>
 
 Gets the CDN URL for downloading this asset.
 
-```rust
+```rust,ignore
 pub fn get_download_url(&self) -> String
 ```
 
@@ -168,7 +168,7 @@ pub fn get_download_url(&self) -> String
 
 Gets the local path where this asset should be stored.
 
-```rust
+```rust,ignore
 pub fn get_download_path(&self, asset_dir: impl AsRef<Path>) -> PathBuf
 ```
 
@@ -182,7 +182,7 @@ pub fn get_download_path(&self, asset_dir: impl AsRef<Path>) -> PathBuf
 
 Validates a single asset file.
 
-```rust
+```rust,ignore
 pub fn validate(&self, asset_dir: impl AsRef<Path>) -> Result<(), AssetError>
 ```
 
@@ -196,7 +196,7 @@ pub fn validate(&self, asset_dir: impl AsRef<Path>) -> Result<(), AssetError>
 
 ### Download Assets With Progress
 
-```rust
+```rust,no_run
 use piston_mc::download_util::MultiDownloadProgress;
 use piston_mc::manifest_v2::ManifestV2;
 use piston_mc::version_manifest::VersionManifest;
@@ -262,7 +262,7 @@ async fn main() {
 
 ### Download Assets Without Progress
 
-```rust
+```rust,no_run
 use piston_mc::manifest_v2::ManifestV2;
 use piston_mc::version_manifest::VersionManifest;
 
@@ -281,7 +281,7 @@ async fn main() {
 
 ### Validate Downloaded Assets
 
-```rust
+```rust,no_run
 use piston_mc::manifest_v2::ManifestV2;
 
 #[tokio::main]
@@ -311,7 +311,7 @@ async fn main() {
 
 Assets are stored using a hash-based directory structure:
 
-```
+```text
 assets/
 ├── {asset_id}.json    # Asset index file
 ├── 00/
@@ -327,6 +327,6 @@ The first two characters of the SHA1 hash are used as the subdirectory name, and
 
 Assets are downloaded from Mojang's resource CDN:
 
-```
+```text
 https://resources.download.minecraft.net/{first-2-chars-of-hash}/{full-hash}
 ```

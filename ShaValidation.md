@@ -6,7 +6,7 @@ The `ShaValidation` module provides SHA1 hash validation for files, ensuring dow
 
 Error type for SHA validation failures.
 
-```rust
+```rust,ignore
 pub enum SHAError {
 	FailedValidation(String),
 }
@@ -22,7 +22,7 @@ pub enum SHAError {
 
 Validates a file's SHA1 hash against an expected value.
 
-```rust
+```rust,ignore
 pub fn validate_file(path: impl AsRef<Path>, hash: impl AsRef<str>) -> bool
 ```
 
@@ -43,7 +43,7 @@ pub fn validate_file(path: impl AsRef<Path>, hash: impl AsRef<str>) -> bool
 
 ### Basic File Validation
 
-```rust
+```rust,no_run
 use piston_mc::sha_validation::validate_file;
 
 fn main() {
@@ -60,7 +60,7 @@ fn main() {
 
 ### Validate Before Using
 
-```rust
+```rust,no_run
 use piston_mc::sha_validation::validate_file;
 use std::path::Path;
 
@@ -85,7 +85,7 @@ fn main() {
 
 ### Batch Validation
 
-```rust
+```rust,no_run
 use piston_mc::sha_validation::validate_file;
 use std::path::Path;
 
@@ -134,7 +134,7 @@ This approach is memory-efficient for large files since it doesn't load the enti
 
 The `download_util` module uses this validation internally:
 
-```rust
+```rust,no_run
 use piston_mc::download_util::download_and_validate_file;
 
 #[tokio::main]

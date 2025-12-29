@@ -6,7 +6,7 @@ The `VersionManifest` module provides detailed information about a specific Mine
 
 The main structure representing detailed metadata for a specific Minecraft version.
 
-```rust
+```rust,ignore
 pub struct VersionManifest {
 	pub id: String,
 	pub main_class: String,
@@ -42,7 +42,7 @@ pub struct VersionManifest {
 
 Launch arguments that can be either pre-1.13 (simple string) or post-1.13 (structured).
 
-```rust
+```rust,ignore
 pub enum Arguments {
 	Post113(Post113),
 	Pre113(String),
@@ -53,7 +53,7 @@ pub enum Arguments {
 
 Structured launch arguments for Minecraft 1.13+.
 
-```rust
+```rust,ignore
 pub struct Post113 {
 	pub game: Vec<GameArgument>,
 	pub jvm: Vec<GameArgument>,
@@ -64,7 +64,7 @@ pub struct Post113 {
 
 Individual launch argument, either plain or conditional.
 
-```rust
+```rust,ignore
 pub enum GameArgument {
 	Plain(String),
 	Conditional(ConditionalArgument),
@@ -75,7 +75,7 @@ pub enum GameArgument {
 
 An argument that only applies when certain rules are met.
 
-```rust
+```rust,ignore
 pub struct ConditionalArgument {
 	pub rules: Vec<Rule>,
 	pub value: ArgumentValue,
@@ -86,7 +86,7 @@ pub struct ConditionalArgument {
 
 A rule for conditional arguments based on features or OS.
 
-```rust
+```rust,ignore
 pub struct Rule {
 	pub action: String,
 	pub features: Option<HashMap<String, bool>>,
@@ -98,7 +98,7 @@ pub struct Rule {
 
 Operating system specific rule.
 
-```rust
+```rust,ignore
 pub struct OsRule {
 	pub name: Option<String>,
 	pub arch: Option<String>,
@@ -109,7 +109,7 @@ pub struct OsRule {
 
 Metadata about the asset index for this version.
 
-```rust
+```rust,ignore
 pub struct AssetIndex {
 	pub id: String,
 	pub sha1: String,
@@ -131,7 +131,7 @@ pub struct AssetIndex {
 
 Contains download information for client and server.
 
-```rust
+```rust,ignore
 pub struct Downloads {
 	pub client: Download,
 	pub server: Option<Download>,
@@ -142,7 +142,7 @@ pub struct Downloads {
 
 Information about a downloadable file.
 
-```rust
+```rust,ignore
 pub struct Download {
 	pub id: Option<String>,
 	pub sha1: String,
@@ -162,7 +162,7 @@ pub struct Download {
 
 Required Java version information.
 
-```rust
+```rust,ignore
 pub struct JavaVersion {
 	pub component: String,
 	pub major_version: u8,
@@ -180,7 +180,7 @@ pub struct JavaVersion {
 
 Fetches and parses a version manifest from a URL.
 
-```rust
+```rust,ignore
 pub async fn from_url(url: impl AsRef<str>) -> Result<Self>
 ```
 
@@ -194,7 +194,7 @@ pub async fn from_url(url: impl AsRef<str>) -> Result<Self>
 
 Downloads the Minecraft client JAR file.
 
-```rust
+```rust,ignore
 pub async fn download_client(
 	&self,
 	path: impl AsRef<Path>,
@@ -215,7 +215,7 @@ pub async fn download_client(
 
 Downloads the Minecraft server JAR file.
 
-```rust
+```rust,ignore
 pub async fn download_server(
 	&self,
 	path: impl AsRef<Path>,
@@ -236,7 +236,7 @@ pub async fn download_server(
 
 Fetches the assets manifest for this version.
 
-```rust
+```rust,ignore
 pub async fn assets(&self) -> Result<Assets>
 ```
 
@@ -246,7 +246,7 @@ pub async fn assets(&self) -> Result<Assets>
 
 ### Download Client Without Progress
 
-```rust
+```rust,no_run
 use piston_mc::{manifest_v2::ManifestV2, version_manifest::VersionManifest};
 use std::path::Path;
 
@@ -274,7 +274,7 @@ async fn main() {
 
 ### Download Client With Progress
 
-```rust
+```rust,no_run
 use piston_mc::{download_util::DownloadProgress, manifest_v2::ManifestV2, version_manifest::VersionManifest};
 use std::path::Path;
 
@@ -321,7 +321,7 @@ async fn main() {
 
 ### Download Server Without Progress
 
-```rust
+```rust,no_run
 use piston_mc::{manifest_v2::ManifestV2, version_manifest::VersionManifest};
 use std::path::Path;
 
@@ -349,7 +349,7 @@ async fn main() {
 
 ### Download Server With Progress
 
-```rust
+```rust,no_run
 use piston_mc::{download_util::DownloadProgress, manifest_v2::ManifestV2, version_manifest::VersionManifest};
 use std::path::Path;
 

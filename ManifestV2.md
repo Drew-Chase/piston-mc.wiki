@@ -6,7 +6,7 @@ The `ManifestV2` module provides access to Mojang's Piston Meta API, allowing yo
 
 The main structure representing the complete version manifest from Mojang.
 
-```rust
+```rust,ignore
 pub struct ManifestV2 {
 	pub latest: LatestManifest,
 	pub versions: Vec<Version>,
@@ -22,7 +22,7 @@ pub struct ManifestV2 {
 
 Contains identifiers for the most recent versions.
 
-```rust
+```rust,ignore
 pub struct LatestManifest {
 	pub release: String,
 	pub snapshot: String,
@@ -38,7 +38,7 @@ pub struct LatestManifest {
 
 Represents a single Minecraft version entry.
 
-```rust
+```rust,ignore
 pub struct Version {
 	pub id: String,
 	pub release_type: ReleaseType,
@@ -64,7 +64,7 @@ pub struct Version {
 
 An enum representing the type of Minecraft release.
 
-```rust
+```rust,ignore
 pub enum ReleaseType {
 	Release,   // Stable release
 	Snapshot,  // Development snapshot
@@ -79,7 +79,7 @@ pub enum ReleaseType {
 
 Fetches the version manifest from Mojang's Piston Meta API.
 
-```rust
+```rust,ignore
 pub async fn fetch() -> Result<ManifestV2>
 ```
 
@@ -89,7 +89,7 @@ pub async fn fetch() -> Result<ManifestV2>
 
 Retrieves the detailed `VersionManifest` for a specific version ID.
 
-```rust
+```rust,ignore
 pub async fn version(&self, id: impl AsRef<str>) -> Result<Option<VersionManifest>>
 ```
 
@@ -103,7 +103,7 @@ pub async fn version(&self, id: impl AsRef<str>) -> Result<Option<VersionManifes
 
 Returns only stable release versions, filtering out snapshots and legacy versions.
 
-```rust
+```rust,ignore
 pub fn releases(&self) -> Vec<Version>
 ```
 
@@ -113,7 +113,7 @@ pub fn releases(&self) -> Vec<Version>
 
 Fetches the detailed `VersionManifest` for this specific version.
 
-```rust
+```rust,ignore
 pub async fn manifest(&self) -> Result<VersionManifest>
 ```
 
@@ -123,7 +123,7 @@ pub async fn manifest(&self) -> Result<VersionManifest>
 
 ### Fetching All Minecraft Versions
 
-```rust
+```rust,no_run
 use piston_mc::manifest_v2::{ManifestV2, Version};
 
 #[tokio::main]
@@ -154,7 +154,7 @@ async fn main() {
 
 ### Fetching a Specific Version
 
-```rust
+```rust,no_run
 use piston_mc::{manifest_v2::ManifestV2, version_manifest::VersionManifest};
 
 #[tokio::main]
@@ -179,6 +179,6 @@ async fn main() {
 
 The manifest is fetched from Mojang's official Piston Meta API:
 
-```
+```text
 https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
 ```

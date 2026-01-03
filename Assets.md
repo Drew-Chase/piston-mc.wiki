@@ -197,7 +197,7 @@ pub fn validate(&self, asset_dir: impl AsRef<Path>) -> Result<(), AssetError>
 ### Download Assets With Progress
 
 ```rust,no_run
-use piston_mc::download_util::MultiDownloadProgress;
+use simple_download_utility::MultiDownloadProgress;
 use piston_mc::manifest_v2::ManifestV2;
 use piston_mc::version_manifest::VersionManifest;
 

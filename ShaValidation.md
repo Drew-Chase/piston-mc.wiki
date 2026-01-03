@@ -135,7 +135,7 @@ This approach is memory-efficient for large files since it doesn't load the enti
 The `download_util` module uses this validation internally:
 
 ```rust,no_run
-use piston_mc::download_util::download_and_validate_file;
+use simple_download_utility::download_and_validate_file;
 
 #[tokio::main]
 async fn main() {

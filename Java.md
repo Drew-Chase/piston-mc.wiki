@@ -288,7 +288,7 @@ async fn main() {
 ### Install Java Runtime With Progress
 
 ```rust,no_run
-use piston_mc::download_util::MultiDownloadProgress;
+use simple_download_utility::MultiDownloadProgress;
 use piston_mc::java::JavaManifest;
 use std::path::Path;
 

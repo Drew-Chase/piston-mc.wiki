@@ -20,6 +20,7 @@ pub struct VersionManifest {
 	pub compliance_level: Option<u8>,
 	pub downloads: Downloads,
 	pub java_version: Option<JavaVersion>,
+	pub libraries: Vec<LibraryItem>,
 }
 ```
 
@@ -37,6 +38,7 @@ pub struct VersionManifest {
 | `compliance_level`         | `Option<u8>`          | Compliance level indicator                |
 | `downloads`                | `Downloads`           | Client and server download information    |
 | `java_version`             | `Option<JavaVersion>` | Required Java version                     |
+| `libraries`                | `Vec<LibraryItem>`    | Required game libraries                   |
 
 ### Arguments
 
@@ -102,8 +104,15 @@ Operating system specific rule.
 pub struct OsRule {
 	pub name: Option<String>,
 	pub arch: Option<String>,
+	pub version: Option<String>,
 }
 ```
+
+| Field     | Type             | Description                                    |
+|-----------|------------------|------------------------------------------------|
+| `name`    | `Option<String>` | OS name (e.g., "windows", "linux", "osx")      |
+| `arch`    | `Option<String>` | CPU architecture (e.g., "x86", "x86_64")       |
+| `version` | `Option<String>` | Regex pattern for OS version matching          |
 
 ### AssetIndex
 
@@ -173,6 +182,108 @@ pub struct JavaVersion {
 |-----------------|----------|--------------------------------------------------|
 | `component`     | `String` | Java component name (e.g., "java-runtime-gamma") |
 | `major_version` | `u8`     | Major Java version required (e.g., 17, 21)       |
+
+### LibraryItem
+
+A library dependency required by the game.
+
+```rust,ignore
+pub struct LibraryItem {
+	pub name: String,
+	pub downloads: LibraryDownload,
+	pub rules: Option<Vec<Rule>>,
+	pub natives: Option<HashMap<String, String>>,
+	pub extract: Option<ExtractRules>,
+}
+```
+
+| Field       | Type                              | Description                                     |
+|-------------|-----------------------------------|-------------------------------------------------|
+| `name`      | `String`                          | Maven-style library identifier                  |
+| `downloads` | `LibraryDownload`                 | Download information for the library            |
+| `rules`     | `Option<Vec<Rule>>`               | Conditional rules for when to include           |
+| `natives`   | `Option<HashMap<String, String>>` | Native library mappings (OS name -> classifier) |
+| `extract`   | `Option<ExtractRules>`            | Extraction rules for native libraries           |
+
+### LibraryDownload
+
+Download information for a library, supporting both main artifacts and platform-specific natives.
+
+```rust,ignore
+pub struct LibraryDownload {
+	pub artifact: Option<Download>,
+	pub classifiers: Option<HashMap<String, Download>>,
+}
+```
+
+| Field         | Type                               | Description                                        |
+|---------------|------------------------------------|----------------------------------------------------|
+| `artifact`    | `Option<Download>`                 | Main artifact download (may be absent for natives) |
+| `classifiers` | `Option<HashMap<String, Download>>` | Platform-specific native classifiers               |
+
+### ExtractRules
+
+Rules for extracting native library archives.
+
+```rust,ignore
+pub struct ExtractRules {
+	pub exclude: Vec<String>,
+}
+```
+
+| Field     | Type          | Description                                   |
+|-----------|---------------|-----------------------------------------------|
+| `exclude` | `Vec<String>` | Paths to exclude when extracting (e.g., "META-INF/") |
+
+## Traits
+
+### LibraryItemDownloader
+
+A trait implemented on `Vec<LibraryItem>` for downloading all libraries in a version manifest.
+
+```rust,ignore
+pub trait LibraryItemDownloader {
+	fn download(
+		&self,
+		directory: impl AsRef<Path>,
+		parallel: u16,
+		sender: Option<Sender<MultiDownloadProgress>>,
+	) -> impl Future<Output = Result<()>>;
+
+	fn download_with_client(
+		&self,
+		client: &Client,
+		directory: impl AsRef<Path>,
+		parallel: u16,
+		sender: Option<Sender<MultiDownloadProgress>>,
+	) -> impl Future<Output = Result<()>>;
+}
+```
+
+#### LibraryItemDownloader::download()
+
+Downloads all libraries to a directory.
+
+**Parameters:**
+
+- `directory` - Destination directory for downloaded libraries
+- `parallel` - Maximum number of concurrent downloads
+- `sender` - Optional channel for receiving aggregate download progress
+
+**Returns:** `Result<()>` - Success or error
+
+#### LibraryItemDownloader::download_with_client()
+
+Downloads all libraries using a provided HTTP client.
+
+**Parameters:**
+
+- `client` - Reqwest client to use for downloads
+- `directory` - Destination directory for downloaded libraries
+- `parallel` - Maximum number of concurrent downloads
+- `sender` - Optional channel for receiving aggregate download progress
+
+**Returns:** `Result<()>` - Success or error
 
 ## Methods
 
@@ -390,6 +501,70 @@ async fn main() {
 
 		// Await the download task completion
 		task.await.unwrap();
+	}
+}
+```
+
+### Download Libraries
+
+```rust,no_run
+use piston_mc::{manifest_v2::ManifestV2, version_manifest::LibraryItemDownloader};
+use std::path::Path;
+
+#[tokio::main]
+async fn main() {
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch manifest.");
+
+	// Get a specific version
+	if let Ok(Some(version)) = manifest.version("1.21.4").await {
+		// Download all libraries to the specified directory
+		// Uses 50 concurrent downloads for faster retrieval
+		version.libraries
+			.download("libraries/1.21.4", 50, None)
+			.await
+			.expect("Failed to download libraries");
+	}
+}
+```
+
+### Download Libraries With Progress
+
+```rust,no_run
+use piston_mc::{manifest_v2::ManifestV2, version_manifest::LibraryItemDownloader};
+use simple_download_utility::MultiDownloadProgress;
+use std::path::Path;
+
+#[tokio::main]
+async fn main() {
+	// Fetch the Minecraft version manifest from Mojang's Piston API
+	let manifest = ManifestV2::fetch().await.expect("Failed to fetch manifest.");
+
+	// Get a specific version
+	if let Ok(Some(version)) = manifest.version("1.21.4").await {
+		// Create a channel for receiving download progress updates
+		let (sender, mut receiver) = tokio::sync::mpsc::channel::<MultiDownloadProgress>(16);
+
+		// Start the library download task
+		let task = version.libraries.download("libraries/1.21.4", 50, Some(sender));
+
+		// Spawn a separate task to handle progress updates asynchronously
+		tokio::spawn(async move {
+			while let Some(progress) = receiver.recv().await {
+				let percent = (progress.files_downloaded as f32 / progress.files_total as f32) * 100.0;
+				let mb_per_sec = progress.bytes_per_second as f32 / 1024.0 / 1024.0;
+				println!(
+					"{:.2}% ({}/{} files) - {:.2} MB/s",
+					percent,
+					progress.files_downloaded,
+					progress.files_total,
+					mb_per_sec
+				);
+			}
+		});
+
+		// Await the download task completion
+		task.await.expect("Failed to download libraries");
 	}
 }
 ```

@@ -6,6 +6,7 @@ A Rust library for interacting with Mojang's Piston Meta API to fetch Minecraft 
 
 - **Version Manifest Fetching** - Query all Minecraft versions from Mojang's official API
 - **Client & Server Downloads** - Download Minecraft client and server JARs with progress tracking
+- **Library Downloads** - Download game libraries including platform-specific native libraries
 - **Asset Management** - Download and validate game assets (textures, sounds, etc.)
 - **Java Runtime Management** - Fetch and install Java runtimes for any platform
 - **Patch Notes** - Fetch patch notes for Java Edition, Bedrock Edition, Dungeons, and Launcher
@@ -69,6 +70,7 @@ The library includes several examples demonstrating common use cases:
 | `download_minecraft_client_with_progress` | Download client with progress reporting  |
 | `download_minecraft_server`               | Download a server JAR                    |
 | `download_minecraft_server_with_progress` | Download server with progress reporting  |
+| `download_libraries`                      | Download game libraries with progress    |
 | `download_assets`                         | Download game assets with progress       |
 | `get_java_installation_files`             | List files in a Java runtime             |
 | `install_java`                            | Install Java runtime with progress       |
